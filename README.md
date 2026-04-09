@@ -1,4 +1,4 @@
-# Student Course 
+# Student Course Pivot Table Crud
 
 Laravel 13 API project with:
 
