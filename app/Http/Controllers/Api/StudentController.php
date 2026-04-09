@@ -3,8 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\StoreStudentRequest;
-use App\Http\Requests\UpdateStudentRequest;
+use App\Http\Requests\StudentRequest;
 use App\Models\Student;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -44,7 +43,7 @@ class StudentController extends Controller
         )
     )]
     #[OA\Response(response: 201, description: 'Student created successfully')]
-    public function store(StoreStudentRequest $request): JsonResponse
+    public function store(StudentRequest $request): JsonResponse
     {
         $student = Student::create($request->validated());
 
@@ -79,13 +78,13 @@ class StudentController extends Controller
         content: new OA\JsonContent(
             required: ['name', 'email'],
             properties: [
-                new OA\Property(property: 'name', type: 'string', example: 'Ali Khan'),
+                new OA\Property(property: 'name', type: 'string', example: 'Ahmad Khan'),
                 new OA\Property(property: 'email', type: 'string', format: 'email', example: 'ali@example.com'),
             ]
         )
     )]
     #[OA\Response(response: 200, description: 'Student updated successfully')]
-    public function update(UpdateStudentRequest $request, Student $student): JsonResponse
+    public function update(StudentRequest $request, Student $student): JsonResponse
     {
         $student->update($request->validated());
 

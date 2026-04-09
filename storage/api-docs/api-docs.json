@@ -398,7 +398,7 @@
                                 "properties": {
                                     "name": {
                                         "type": "string",
-                                        "example": "Ali Khan"
+                                        "example": "Ahmad Khan"
                                     },
                                     "email": {
                                         "type": "string",

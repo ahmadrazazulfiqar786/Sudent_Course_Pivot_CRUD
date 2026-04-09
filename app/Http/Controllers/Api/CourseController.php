@@ -3,8 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\StoreCourseRequest;
-use App\Http\Requests\UpdateCourseRequest;
+use App\Http\Requests\CourseRequest;
 use App\Models\Course;
 use Illuminate\Http\JsonResponse;
 use OpenApi\Attributes as OA;
@@ -43,7 +42,7 @@ class CourseController extends Controller
         )
     )]
     #[OA\Response(response: 201, description: 'Course created successfully')]
-    public function store(StoreCourseRequest $request): JsonResponse
+    public function store(CourseRequest $request): JsonResponse
     {
         $course = Course::create($request->validated());
 
@@ -84,7 +83,7 @@ class CourseController extends Controller
         )
     )]
     #[OA\Response(response: 200, description: 'Course updated successfully')]
-    public function update(UpdateCourseRequest $request, Course $course): JsonResponse
+    public function update(CourseRequest $request, Course $course): JsonResponse
     {
         $course->update($request->validated());
 
